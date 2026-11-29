@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2
+
+### ⚙️ chore
+
+- update css attributes
+
 ## 1.0.1
 
 ### 🐛 bug fixes

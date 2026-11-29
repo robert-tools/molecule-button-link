@@ -1,9 +1,12 @@
-{% set dimension = [params.width, params.height] if params.width and params.height else params.size %}
-{% set class_svg = params.class_svg | safeParam() %}
-{% set class_modifier = params.class_modifier | safeParam() %}
+{# defaults #}
+{% set component_id = "molecule.button-link" %}
 
-{% set pre_html = (params.image_before | replace("./assets/", "") | svg(dimension, class_svg, attributes) | safe) if params.image_before is defined else "" %}
-{% set post_html = (params.image_after | replace("./assets/", "") | svg(dimension, class_svg, attributes) | safe) if params.image_after is defined else "" %}
+{% set dimension = [params.width, params.height] if params.width and params.height else params.size %}
+{% set css_svg = params.css_svg | safeParam() %}
+{% set css_modifier = params.css_modifier | safeParam() %}
+
+{% set pre_html = (params.image_before | replace("./assets/", "") | svg(dimension, css_svg, attributes) | safe) if params.image_before is defined else "" %}
+{% set post_html = (params.image_after | replace("./assets/", "") | svg(dimension, css_svg, attributes) | safe) if params.image_after is defined else "" %}
 
 {% set type = params.type | safeParam(params.type_button) %}
 {% set text = params.text | safeParam() %}
@@ -13,11 +16,11 @@
 {% set component_name = "atom/button" if type == "button" else "molecule/link" %}
 
 {% if params.type_content and type == "button" %}
-    {% set class_modifier = class_modifier + " btn btn-" + type_content %}
+    {% set css_modifier = css_modifier + " btn btn-" + type_content %}
 {% endif %}
 
 {# set optional attributes #}
-{% set attributes = {} %}
+{% set attributes = { "component-parent": component_id } %}
 {% if params.focusable is defined %}
   {% set attributes = attributes | merge({"focusable": params.focusable}) %}
 {% endif %}
@@ -27,11 +30,11 @@
 {% endif %}
 
 {{ 
-          component(component_name, params | merge({
-            class_modifier: class_modifier,
-            type_content: type_content,
-            pre_html: pre_html,
-            post_html: post_html,
-            attributes: attributes
-          })) 
-        }}
+  component(component_name, params | merge({
+    css_modifier: css_modifier,
+    type_content: type_content,
+    pre_html: pre_html,
+    post_html: post_html,
+    attributes: attributes
+  })) 
+}}
